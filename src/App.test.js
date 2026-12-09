@@ -1,9 +1,11 @@
 import React from 'react';
+import { expect, rs, test } from '@rstest/core';
 import { render } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+rs.mock('./components/map', () => ({ default: () => null }));
+
+test('renders the property tax application', () => {
   const { getByText } = render(<App />);
-  const linkElement = getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(getByText('NYC Property Tax Rate - Class 1')).toBeTruthy();
 });
